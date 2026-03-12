@@ -168,7 +168,7 @@ function ListingCard({ item, onOpen, isAdmin, onEdit, onDelete }: ListingCardPro
       className="group"
     >
       <div className="overflow-hidden rounded-[28px] border border-white/20 bg-white/10 shadow-2xl backdrop-blur-xl">
-        <div className="relative aspect-[4/5] overflow-hidden">
+        <div className="relative aspect-[4/5] cursor-pointer overflow-hidden" onClick={() => onOpen(item)}>
           <img
             src={item.image}
             alt={item.name}
@@ -183,7 +183,7 @@ function ListingCard({ item, onOpen, isAdmin, onEdit, onDelete }: ListingCardPro
           )}
 
           {isAdmin && (
-            <div className="absolute right-4 top-4 flex gap-2">
+            <div className="absolute right-4 top-4 z-20 flex gap-2">
               <button
                 onClick={handleEdit}
                 className="rounded-full bg-white/85 p-2 text-[#0d2d62] shadow-lg transition hover:scale-105"
@@ -200,16 +200,9 @@ function ListingCard({ item, onOpen, isAdmin, onEdit, onDelete }: ListingCardPro
               </button>
             </div>
           )}
-
-          <button
-            onClick={() => onOpen(item)}
-            className="absolute inset-0"
-            aria-label={`Open ${item.name}`}
-            type="button"
-          />
         </div>
 
-        <div className="p-5 text-white">
+        <div className="cursor-pointer p-5 text-white" onClick={() => onOpen(item)}>
           <div className="mb-2 flex items-center justify-between gap-3">
             <p className="text-xs uppercase tracking-[0.28em] text-[#f3e7bf]">{item.team}</p>
             <p className="text-xs text-white/70">{item.year}</p>
@@ -693,3 +686,4 @@ export default function MichaelRothmansCatalogue() {
     </div>
   );
 }
+
