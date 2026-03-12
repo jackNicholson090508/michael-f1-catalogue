@@ -543,12 +543,12 @@ export default function MichaelRothmansCatalogue() {
               <p className="text-xs uppercase tracking-[0.35em] text-[#f3e7bf]">Collector note</p>
               <h2 className="mt-3 text-2xl font-bold text-white">Private vintage Formula 1 archive</h2>
               <p className="mt-4 text-sm leading-7 text-white/75">
-                This catalogue is designed as a viewing room for private customers. It covers a wider vintage Formula 1 clothing collection rather than one single team, with Michael able to upload photos, label eras, and present each piece like an archive entry.
+                This is my private collection of Retro/Vintage formula one clothing.
               </p>
             </div>
             <div className="p-6 lg:p-8">
               <textarea
-                defaultValue="This is Michael’s private Formula 1 collection catalogue, built for displaying vintage shirts and teamwear to private customers in a clean archive format. Each listing can be updated with a new image, title, team, era, and notes."
+                defaultValue="This is my private formula one collection , feel free to contact me or to just browse "
                 className="min-h-[180px] w-full rounded-[24px] border border-[#d7d0c1]/50 bg-[#081a33]/55 px-5 py-4 text-base leading-8 text-[#f8f3e6] placeholder:text-white/40 outline-none"
               />
             </div>
@@ -582,7 +582,7 @@ export default function MichaelRothmansCatalogue() {
       </main>
 
       <footer className="border-t border-white/10 px-6 py-8 text-center text-sm text-white/55 md:px-10 lg:px-16">
-        Michael&apos;s private vintage Formula 1 collection • archive presentation for private customers
+        +353 087 272 0067 • MichaelNicholson@gmail.com
       </footer>
 
       <Modal open={selectedItem !== null} onClose={() => setSelectedItem(null)}>
