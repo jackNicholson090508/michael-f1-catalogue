@@ -47,38 +47,38 @@ const PASSWORD_KEY = "michael_rothmans_catalogue_password";
 const starterItems: CatalogueItem[] = [
   {
     id: crypto.randomUUID(),
-    name: "Williams Renault Rothmans Team Shirt",
-    year: "1996",
-    team: "Williams",
-    driver: "Damon Hill / Jacques Villeneuve",
+    name: "1993 McLaren Teamwear Shirt",
+    year: "1993",
+    team: "McLaren",
+    driver: "Senna Era",
     description:
-      "Classic Rothmans-era Formula One team shirt with bold motorsport heritage and crisp retro sponsor styling.",
+      "Period-correct teamwear piece from the early 1990s, styled with the sharp sponsor-heavy look that defined grand prix paddocks of the era.",
     image:
-      "https://images.unsplash.com/photo-1511884642898-4c92249e20b6?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1200&auto=format&fit=crop",
     featured: true,
   },
   {
     id: crypto.randomUUID(),
-    name: "Pit Lane Collection Polo",
-    year: "1995",
-    team: "Williams",
-    driver: "David Coulthard",
+    name: "Ferrari Marlboro Pit Lane Polo",
+    year: "1997",
+    team: "Ferrari",
+    driver: "Schumacher Era",
     description:
-      "Retro paddock polo with rich navy and gold detailing, made to celebrate the golden age of Formula One style.",
+      "A bold late-90s paddock polo with classic motorsport colour blocking and a proper collector-display feel.",
     image:
-      "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1200&auto=format&fit=crop",
     featured: false,
   },
   {
     id: crypto.randomUUID(),
-    name: "Rothmans Heritage Button Shirt",
-    year: "1994",
-    team: "Williams",
-    driver: "Ayrton Senna Era",
+    name: "Benetton Team Issue Button Shirt",
+    year: "1995",
+    team: "Benetton",
+    driver: "Title-Winning Era",
     description:
-      "A more formal retro piece that feels like motorsport history in wearable form, ideal for display in the collection.",
+      "A smarter vintage team shirt with the kind of understated collector appeal you would expect from an old F1 hospitality rail.",
     image:
-      "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1200&auto=format&fit=crop",
     featured: false,
   },
 ];
@@ -147,6 +147,16 @@ function Modal({
 }
 
 function ListingCard({ item, onOpen, isAdmin, onEdit, onDelete }: ListingCardProps) {
+  const handleEdit = (e: React.MouseEvent<HTMLButtonElement>): void => {
+    e.stopPropagation();
+    onEdit(item);
+  };
+
+  const handleDeleteClick = (e: React.MouseEvent<HTMLButtonElement>): void => {
+    e.stopPropagation();
+    onDelete(item.id);
+  };
+
   return (
     <motion.div
       layout
@@ -175,14 +185,14 @@ function ListingCard({ item, onOpen, isAdmin, onEdit, onDelete }: ListingCardPro
           {isAdmin && (
             <div className="absolute right-4 top-4 flex gap-2">
               <button
-                onClick={() => onEdit(item)}
+                onClick={handleEdit}
                 className="rounded-full bg-white/85 p-2 text-[#0d2d62] shadow-lg transition hover:scale-105"
                 type="button"
               >
                 <Pencil className="h-4 w-4" />
               </button>
               <button
-                onClick={() => onDelete(item.id)}
+                onClick={handleDeleteClick}
                 className="rounded-full bg-[#c33d3d]/90 p-2 text-white shadow-lg transition hover:scale-105"
                 type="button"
               >
@@ -263,7 +273,7 @@ function AdminForm({ open, onOpenChange, onSave, editingItem }: AdminFormProps) 
           <div className="relative min-h-[280px] bg-gradient-to-br from-[#163a74] via-[#1e4b94] to-[#d6b04a] p-8 text-white">
             <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_20%_20%,white_1px,transparent_1px)] [background-size:16px_16px]" />
             <div className="relative z-10">
-              <p className="text-xs uppercase tracking-[0.35em] text-[#f8eab6]">Michael's Archive</p>
+              <p className="text-xs uppercase tracking-[0.35em] text-[#f8eab6]">Michael's Collection</p>
               <h2 className="mt-3 text-3xl font-bold leading-tight">
                 {editingItem ? "Edit listing" : "Create a new listing"}
               </h2>
@@ -427,9 +437,9 @@ export default function MichaelRothmansCatalogue() {
 
   return (
     <div className="min-h-screen overflow-hidden bg-[#07172f] text-white">
-      <div className="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_top,_rgba(231,210,138,0.24),_transparent_28%),linear-gradient(135deg,#06142a_0%,#0d2d62_42%,#173a76_68%,#08192c_100%)]" />
+      <div className="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_top,_rgba(231,210,138,0.14),_transparent_24%),linear-gradient(180deg,#061120_0%,#091b36_36%,#0a2244_62%,#05101f_100%)]" />
       <div className="fixed inset-0 -z-10 opacity-20 [background-image:linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:48px_48px]" />
-      <div className="pointer-events-none fixed inset-0 -z-10 opacity-[0.08] mix-blend-soft-light [background-image:url('https://images.unsplash.com/photo-1518546305927-5a555bb7020d?q=80&w=1200&auto=format&fit=crop')] bg-cover bg-center" />
+      <div className="pointer-events-none fixed inset-0 -z-10 opacity-[0.08] mix-blend-soft-light [background-image:url('https://images.unsplash.com/photo-1504707748692-419802cf939d?q=80&w=1200&auto=format&fit=crop')] bg-cover bg-center" />
 
       <header className="relative px-6 pb-10 pt-8 md:px-10 lg:px-16">
         <motion.div
@@ -440,9 +450,9 @@ export default function MichaelRothmansCatalogue() {
         >
           <div className="flex flex-col gap-5 rounded-[34px] border border-[#e9d9a3]/20 bg-gradient-to-br from-white/12 to-[#d6b04a]/[0.07] p-5 shadow-2xl backdrop-blur-2xl md:p-7">
             <div className="flex flex-wrap items-center gap-3 border-b border-white/10 pb-4 text-[11px] uppercase tracking-[0.35em] text-[#f3e7bf]/80">
-              <span>Williams Era</span>
+              <span>Grand Prix Heritage</span>
               <span>•</span>
-              <span>Heritage Collection</span>
+              <span>Vintage Teamwear Collection</span>
               <span>•</span>
               <span>Private Viewing</span>
             </div>
@@ -450,13 +460,13 @@ export default function MichaelRothmansCatalogue() {
               <div>
                 <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs uppercase tracking-[0.28em] text-[#f3e7bf]">
                   <ShieldCheck className="h-4 w-4" />
-                  Private vintage F1 archive
+                  Private vintage F1 collection
                 </div>
                 <h1 className="text-4xl font-black tracking-tight md:text-6xl">
-                  Michael&apos;s <span className="text-[#f0d27a]">Vintage F1</span> Rothmans Archive
+                  Michael&apos;s <span className="text-[#f0d27a]">Vintage Formula 1</span> Collection
                 </h1>
                 <p className="mt-4 max-w-2xl text-sm leading-7 text-white/75 md:text-base">
-                  A private showcase for a curated collection of retro Formula One shirts — styled like a late-1990s paddock brochure with Rothmans-inspired colours, soft glow, and collector-grade presentation.
+                  A private showcase for a full vintage Formula One clothing collection — styled like an old paddock programme with faded colour, brochure-style layout, and collector-grade presentation.
                 </p>
               </div>
 
@@ -532,34 +542,25 @@ export default function MichaelRothmansCatalogue() {
       </header>
 
       <main className="mx-auto max-w-7xl px-6 pb-20 md:px-10 lg:px-16">
-        <motion.section
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15, duration: 0.6 }}
-          className="mb-10 grid gap-5 md:grid-cols-3"
-        >
-          <div className="rounded-[30px] border border-white/15 bg-gradient-to-br from-white/14 to-white/5 p-6 backdrop-blur-xl">
-            <p className="text-xs uppercase tracking-[0.28em] text-[#f4e3a6]">Design language</p>
-            <h2 className="mt-3 text-2xl font-bold">Vintage paddock aesthetic</h2>
-            <p className="mt-3 text-sm leading-7 text-white/75">
-              Cream, faded gold, royal blue and deep navy create the feel of an old Formula One team brochure instead of a modern online store.
-            </p>
+        
+
+        <section className="mb-8 overflow-hidden rounded-[30px] border border-[#d7c38a]/20 bg-gradient-to-r from-[#efe4bf]/10 via-white/5 to-[#d7b359]/10 p-0 shadow-2xl backdrop-blur-xl">
+          <div className="grid gap-0 lg:grid-cols-[0.35fr_1fr]">
+            <div className="border-b border-white/10 bg-[#d7b359]/10 p-6 lg:border-b-0 lg:border-r">
+              <p className="text-xs uppercase tracking-[0.35em] text-[#f3e7bf]">Collector note</p>
+              <h2 className="mt-3 text-2xl font-bold text-white">Private vintage Formula 1 archive</h2>
+              <p className="mt-4 text-sm leading-7 text-white/75">
+                This catalogue is designed as a viewing room for private customers. It covers a wider vintage Formula 1 clothing collection rather than one single team, with Michael able to upload photos, label eras, and present each piece like an archive entry.
+              </p>
+            </div>
+            <div className="p-6 lg:p-8">
+              <textarea
+                defaultValue="This is Michael’s private Formula 1 collection catalogue, built for displaying vintage shirts and teamwear to private customers in a clean archive format. Each listing can be updated with a new image, title, team, era, and notes."
+                className="min-h-[180px] w-full rounded-[24px] border border-[#d7d0c1]/50 bg-[#081a33]/55 px-5 py-4 text-base leading-8 text-[#f8f3e6] placeholder:text-white/40 outline-none"
+              />
+            </div>
           </div>
-          <div className="rounded-[30px] border border-white/15 bg-gradient-to-br from-white/14 to-white/5 p-6 backdrop-blur-xl">
-            <p className="text-xs uppercase tracking-[0.28em] text-[#f4e3a6]">Phone-friendly editing</p>
-            <h2 className="mt-3 text-2xl font-bold">Collector notes and uploads</h2>
-            <p className="mt-3 text-sm leading-7 text-white/75">
-              Michael can sign in, add a shirt, upload a photo directly from his phone, and update descriptions without touching code.
-            </p>
-          </div>
-          <div className="rounded-[30px] border border-white/15 bg-gradient-to-br from-white/14 to-white/5 p-6 backdrop-blur-xl">
-            <p className="text-xs uppercase tracking-[0.28em] text-[#f4e3a6]">Catalogue only</p>
-            <h2 className="mt-3 text-2xl font-bold">Archive, not storefront</h2>
-            <p className="mt-3 text-sm leading-7 text-white/75">
-              This stays clean and collector-focused, built purely to present the archive beautifully to private customers.
-            </p>
-          </div>
-        </motion.section>
+        </section>
 
         <section className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           <AnimatePresence>
@@ -588,7 +589,7 @@ export default function MichaelRothmansCatalogue() {
       </main>
 
       <footer className="border-t border-white/10 px-6 py-8 text-center text-sm text-white/55 md:px-10 lg:px-16">
-        Michael&apos;s private vintage Formula One shirt archive • Rothmans-inspired collector presentation
+        Michael&apos;s private vintage Formula 1 collection • archive presentation for private customers
       </footer>
 
       <Modal open={selectedItem !== null} onClose={() => setSelectedItem(null)}>
